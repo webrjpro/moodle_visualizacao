@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relatório Moodle</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+
+<div id="intro" class="intro">
+  <div class="intro-card">
+    <h1>Relatório Moodle</h1>
+    <p>Arraste o arquivo Excel exportado do Moodle para gerar o relatório visual com gráficos e lista completa de alunos. Os dados são processados localmente no seu navegador &mdash; nada é enviado para a internet.</p>
+    <div class="period-fields">
+      <label>
+        <span>Data inicial do período</span>
+        <input type="date" id="dateStart">
+      </label>
+      <label>
+        <span>Data final do período</span>
+        <input type="date" id="dateEnd">
+      </label>
+    </div>
+    <div id="dropzone" class="dropzone">
+      <strong>Arraste o arquivo .xlsx aqui</strong>
+      <small>ou clique para selecionar</small>
+      <div><span class="pick-link">Selecionar arquivo</span></div>
+      <input type="file" id="fileInput" class="file-input" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+    </div>
+    <p id="status" class="status">Preencha as datas e arraste o arquivo. A planilha precisa ter uma aba chamada "Dados_Moodle".</p>
+  </div>
+</div>
+
+<div id="report" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
